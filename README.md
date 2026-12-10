@@ -1,0 +1,56 @@
+# Zayat (ဇရပ်)
+
+> Myanmar public data & text tools for developers — one maintained source, available in TypeScript, Go and Rust.
+
+A *zayat* is a public rest house built for anyone to use, free. This project aims to be the same for developers building for Myanmar: the data and helpers every Myanmar app ends up rewriting, collected once, tested, and kept up to date.
+
+## Why
+
+Myanmar developer tooling today is scattered across many small libraries — one per language, often unmaintained, each with its own copy of the same data. Zayat rebuilds this from primary public sources with:
+
+- **A reproducible data pipeline** — data is pulled from source, validated and versioned, not copied once and left to go stale.
+- **One shared spec** — language-independent test vectors, so every implementation gives the same answer.
+- **Modern packaging** — TypeScript-first, zero dependencies, works in Node, Deno, Bun, browsers and edge runtimes.
+
+## Modules (planned)
+
+| Module | What it does |
+|---|---|
+| `number` | Myanmar ↔ Arabic digits, numbers to Burmese words, parsing amounts like "၅သိန်း" |
+| `currency` | Kyat formatting and amounts in words |
+| `phone` | Validate and normalize Myanmar mobile numbers, detect operator |
+| `nrc` | Parse, validate and normalize NRC numbers; data for NRC form inputs (EN/MM) |
+| `geo` | States/regions → districts → townships, EN/MM names, coordinates |
+| `postal` | Postal code lookup |
+| `text` | Zawgyi detection & conversion, normalization, Burmese sorting |
+| `segment` | Syllable and word segmentation |
+| `calendar` | Myanmar calendar, full-moon days, public holidays |
+
+## Languages
+
+| Language | Package | Status |
+|---|---|---|
+| TypeScript / JavaScript | `zayat`, `@zayatjs/*` on npm | 🚧 In progress |
+| Go | `github.com/zayat-dev/zayat/go` | Planned |
+| Rust | `zayat` on crates.io | Planned |
+
+A REST API, CLI and MCP server (for AI assistants) are planned on top of the same data.
+
+## Repository layout
+
+```
+data/       versioned JSON produced by the pipeline
+spec/       shared test vectors (input → expected output)
+pipeline/   scripts that fetch and validate data from public sources
+js/         TypeScript packages
+go/         Go module
+rust/       Rust crate
+```
+
+## Status
+
+Early development. Watch the repo to follow progress.
+
+## License
+
+[MIT](./LICENSE)
