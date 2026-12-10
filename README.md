@@ -61,10 +61,20 @@ zayat = "0.0.1"
 data/       versioned JSON produced by the pipeline
 spec/       shared test vectors (input → expected output)
 pipeline/   scripts that fetch and validate data from public sources
-js/         TypeScript packages
+js/         TypeScript packages (js/packages/core = @zayatjs/core)
 go/         Go module
-rust/       Rust crate
+rust/       Rust crate (zayat)
 ```
+
+## Development
+
+```bash
+pnpm install
+pnpm build && pnpm test      # TypeScript
+cd rust && cargo test        # Rust
+```
+
+Both test suites run the same vectors in `spec/`.
 
 ## Status
 
