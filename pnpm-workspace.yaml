@@ -1,2 +1,5 @@
 packages:
   - "js/packages/*"
+
+allowBuilds:
+  esbuild: true
