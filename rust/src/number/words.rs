@@ -45,10 +45,10 @@ fn below_kude(n: u64, out: &mut String) {
         out.push_str(DIGIT_WORDS[digit]);
         if power > 0 {
             let unit = &UNITS[power as usize - 1];
-            out.push_str(if n % scale > 0 {
-                unit.combining
-            } else {
+            out.push_str(if n.is_multiple_of(scale) {
                 unit.plain
+            } else {
+                unit.combining
             });
         }
     }

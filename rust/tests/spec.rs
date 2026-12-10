@@ -21,6 +21,7 @@ fn run(fn_name: &str, input: &Value) -> Option<Value> {
         "toBurmeseWords" => {
             Some(zayat::to_burmese_words(input.as_u64().expect("input must be a u64")).into())
         }
+        "parseBurmeseAmount" => zayat::parse_burmese_amount(s()).ok().map(Value::from),
         other => panic!("unknown fn {other:?} in spec"),
     }
 }
