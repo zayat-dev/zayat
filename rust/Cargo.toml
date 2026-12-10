@@ -1,6 +1,6 @@
 [package]
 name = "zayat"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2021"
 rust-version = "1.87"
 description = "Myanmar public data & text tools for developers — NRC, phone, geo, postal codes, numbers, calendar, Burmese text. (Early development)"
