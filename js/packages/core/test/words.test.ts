@@ -12,7 +12,7 @@ describe("toBurmeseWords", () => {
 
   it("never emits non-canonical mark order (asat before dot below)", () => {
     for (let n = 0; n <= 20_000; n++) {
-      expect(toBurmeseWords(n)).not.toContain("့်");
+      expect(toBurmeseWords(n)).not.toContain("\u103A\u1037");
     }
   });
 });

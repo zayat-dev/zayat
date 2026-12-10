@@ -65,7 +65,7 @@ export function parseBurmeseAmount(text: string): number {
 
 function tokenize(input: string): Token[] {
   // Ignore whitespace (incl. zero-width space); put asat + dot below into canonical order.
-  const text = input.replace(/[\s​]+/g, "").replace(/့်/g, "့်");
+  const text = input.replace(/[\s\u200B]+/g, "").replace(/\u103A\u1037/g, "\u1037\u103A");
   const tokens: Token[] = [];
   let i = 0;
   outer: while (i < text.length) {

@@ -31,9 +31,9 @@ export interface Unit {
  * Combining forms add dot below (U+1037), placed before asat (U+103A) in canonical order.
  */
 export const UNITS: readonly Unit[] = [
-  { power: 1, plain: "ဆယ်", combining: "ဆယ့်" }, // ဆယ် / ဆယ့်
-  { power: 2, plain: "ရာ", combining: "ရာ့" }, // ရာ / ရာ့
-  { power: 3, plain: "ထောင်", combining: "ထောင့်" }, // ထောင် / ထောင့်
+  { power: 1, plain: "ဆယ်", combining: "ဆယ့်" },
+  { power: 2, plain: "ရာ", combining: "ရာ့" },
+  { power: 3, plain: "ထောင်", combining: "ထောင့်" },
   { power: 4, plain: "သောင်း", combining: "သောင်း" },
   { power: 5, plain: "သိန်း", combining: "သိန်း" },
   { power: 6, plain: "သန်း", combining: "သန်း" },
