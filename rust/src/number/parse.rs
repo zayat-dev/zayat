@@ -39,11 +39,10 @@ type Result<T> = std::result::Result<T, ParseAmountError>;
 
 #[derive(Debug, Clone, Copy)]
 enum Token {
-    /// `int / 10^scale`; `digits` is true when written with digits rather than words.
+    /// `int / 10^scale`
     Count {
         int: u128,
         scale: u32,
-        digits: bool,
     },
     Unit(u32),
     Half,
@@ -62,15 +61,16 @@ enum Token {
 /// assert_eq!(parse_burmese_amount("၂သောင်းခွဲ"), Ok(25_000));
 /// assert_eq!(parse_burmese_amount("ငါးသောင်းနှစ်ထောင်"), Ok(52_000));
 /// assert_eq!(parse_burmese_amount("သိန်း ၁၅၀"), Ok(15_000_000));
+/// assert_eq!(parse_burmese_amount("သိန်းငါးဆယ်"), Ok(5_000_000));
 /// assert!(parse_burmese_amount("၁.၅").is_err());
 /// ```
 pub fn parse_burmese_amount(text: &str) -> Result<u64> {
     let tokens = tokenize(text)?;
     let value = match tokens.as_slice() {
         [] => return Err(ParseAmountError::Empty),
-        // Unit-first style used in prices: သိန်း ၁၅၀ = 150 × 10^5.
-        [Token::Unit(power), count @ Token::Count { digits: true, .. }] if *power >= 5 => {
-            scale_count(count, *power)?
+        // Unit-first style: သိန်း၁၅၀ = 150 × 10^5, သိန်းငါးဆယ် = 50 × 10^5.
+        [Token::Unit(power), rest @ ..] if *power >= 5 && is_unit_first_count(rest) => {
+            count_times_unit(rest, *power)?
         }
         _ => expr(&tokens)?,
     };
@@ -81,7 +81,6 @@ fn words() -> Vec<(&'static str, Token)> {
     let count = |i: u8| Token::Count {
         int: i.into(),
         scale: 0,
-        digits: false,
     };
     let mut w: Vec<(&str, Token)> = Vec::new();
     w.extend(
@@ -173,11 +172,7 @@ fn parse_number(run: &str) -> Result<Token> {
     if let Some(f) = frac {
         scale = f.chars().count() as u32;
     }
-    Ok(Token::Count {
-        int,
-        scale,
-        digits: true,
-    })
+    Ok(Token::Count { int, scale })
 }
 
 fn pow10(power: u32) -> Result<u128> {
@@ -197,6 +192,26 @@ fn scale_count(t: &Token, power: u32) -> Result<u128> {
         return Err(ParseAmountError::NotWhole);
     }
     Ok(num / den)
+}
+
+/// After a leading သိန်း/သန်း/ကုဋေ, is the rest a count for it?
+/// A count is digits, or words using units up to ထောင် (ငါးဆယ်, နှစ်ရာ …).
+/// Otherwise (e.g. သိန်းငါးသောင်း, သိန်းခွဲ) the bare unit means one of it.
+fn is_unit_first_count(rest: &[Token]) -> bool {
+    !rest.is_empty()
+        && rest
+            .iter()
+            .all(|t| matches!(t, Token::Count { .. }) || matches!(t, Token::Unit(p) if *p <= 3))
+}
+
+/// count × 10^power, where count is one number token or a spelled-out expression.
+fn count_times_unit(count: &[Token], power: u32) -> Result<u128> {
+    match count {
+        [t @ Token::Count { .. }] => scale_count(t, power),
+        _ => expr(count)?
+            .checked_mul(pow10(power)?)
+            .ok_or(ParseAmountError::TooLarge),
+    }
 }
 
 fn expr(tokens: &[Token]) -> Result<u128> {
@@ -227,9 +242,9 @@ fn expr(tokens: &[Token]) -> Result<u128> {
 
     let mut value = match left {
         [] => unit, // ထောင့်ငါးရာ: a bare unit means one of it
-        [t @ Token::Count { .. }] => scale_count(t, power)?,
+        // A count before the unit: ၅သိန်း, or spelled out as in ငါးဆယ်သိန်း, တစ်ဆယ့်နှစ်ကုဋေ.
+        [Token::Count { .. }] => count_times_unit(left, power)?,
         _ => {
-            // A spelled-out count, e.g. ငါးဆယ်သိန်း or တစ်ဆယ့်နှစ်ကုဋေ.
             let max_left_unit = left
                 .iter()
                 .filter_map(|t| {
@@ -241,13 +256,10 @@ fn expr(tokens: &[Token]) -> Result<u128> {
                 })
                 .max()
                 .unwrap_or(0);
-            let allowed = power == 7 || (power >= 5 && max_left_unit <= 3);
-            if !allowed {
+            if !(power == 7 || (power >= 5 && max_left_unit <= 3)) {
                 return Err(ParseAmountError::Invalid);
             }
-            expr(left)?
-                .checked_mul(unit)
-                .ok_or(ParseAmountError::TooLarge)?
+            count_times_unit(left, power)?
         }
     };
 

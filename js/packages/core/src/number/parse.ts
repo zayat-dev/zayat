@@ -1,14 +1,14 @@
 import { DIGIT_WORDS, DIGIT_WORD_VARIANTS, HALF, UNITS } from "./vocab.js";
 
 type Token =
-  | { kind: "count"; int: bigint; scale: number; digits: boolean }
+  | { kind: "count"; int: bigint; scale: number }
   | { kind: "unit"; power: number }
   | { kind: "half" };
 
 /** Longest words first, so ရာ့ wins over ရာ and ခုနှစ် over နှစ်. */
 const WORDS: ReadonlyArray<readonly [string, Token]> = [
-  ...DIGIT_WORDS.map((w, i): [string, Token] => [w, { kind: "count", int: BigInt(i), scale: 0, digits: false }]),
-  ...DIGIT_WORD_VARIANTS.map(([w, i]): [string, Token] => [w, { kind: "count", int: BigInt(i), scale: 0, digits: false }]),
+  ...DIGIT_WORDS.map((w, i): [string, Token] => [w, { kind: "count", int: BigInt(i), scale: 0 }]),
+  ...DIGIT_WORD_VARIANTS.map(([w, i]): [string, Token] => [w, { kind: "count", int: BigInt(i), scale: 0 }]),
   ...UNITS.flatMap((u): Array<[string, Token]> => [
     [u.plain, { kind: "unit", power: u.power }],
     [u.combining, { kind: "unit", power: u.power }],
@@ -32,7 +32,8 @@ const MAX = BigInt(Number.MAX_SAFE_INTEGER);
  * parseBurmeseAmount("၅သိန်း")              // 500000
  * parseBurmeseAmount("၂သောင်းခွဲ")          // 25000
  * parseBurmeseAmount("ငါးသောင်းနှစ်ထောင်") // 52000
- * parseBurmeseAmount("သိန်း ၁၅၀")           // 15000000 (unit first, then a digit count)
+ * parseBurmeseAmount("သိန်း ၁၅၀")           // 15000000 (unit first, then the count)
+ * parseBurmeseAmount("သိန်းငါးဆယ်")          // 5000000
  *
  * @throws {TypeError} if `text` is not a string
  * @throws {SyntaxError} if `text` is not a valid amount
@@ -45,20 +46,12 @@ export function parseBurmeseAmount(text: string): number {
   const tokens = tokenize(text);
   if (tokens.length === 0) throw new SyntaxError("parseBurmeseAmount: empty amount");
 
-  const [first, second] = tokens;
-  let value: bigint;
-  if (
-    tokens.length === 2 &&
-    first!.kind === "unit" &&
-    first!.power >= 5 &&
-    second!.kind === "count" &&
-    second!.digits
-  ) {
-    // Unit-first style used in prices: သိန်း ၁၅၀ = 150 × 10^5.
-    value = scaleCount(second!, first!.power);
-  } else {
-    value = expr(tokens);
-  }
+  const [first, ...rest] = tokens;
+  const value =
+    first!.kind === "unit" && first!.power >= 5 && isUnitFirstCount(rest)
+      ? // Unit-first style: သိန်း၁၅၀ = 150 × 10^5, သိန်းငါးဆယ် = 50 × 10^5.
+        countTimesUnit(rest, first!.power)
+      : expr(tokens);
   if (value > MAX) throw new RangeError("parseBurmeseAmount: amount exceeds Number.MAX_SAFE_INTEGER");
   return Number(value);
 }
@@ -75,7 +68,7 @@ function tokenize(input: string): Token[] {
       const ascii = run[0].replace(/[၀-၉]/g, (d) => String(d.charCodeAt(0) - 0x1040));
       if (!NUMBER.test(ascii)) throw new SyntaxError(`parseBurmeseAmount: malformed number "${run[0]}"`);
       const [whole, frac = ""] = ascii.replace(/,/g, "").split(".");
-      tokens.push({ kind: "count", int: BigInt(whole! + frac), scale: frac.length, digits: true });
+      tokens.push({ kind: "count", int: BigInt(whole! + frac), scale: frac.length });
       i += run[0].length;
       continue;
     }
@@ -97,6 +90,22 @@ function scaleCount(t: Extract<Token, { kind: "count" }>, power: number): bigint
   const den = 10n ** BigInt(t.scale);
   if (num % den !== 0n) throw new RangeError("parseBurmeseAmount: amount is not a whole number");
   return num / den;
+}
+
+/**
+ * After a leading သိန်း/သန်း/ကုဋေ, is the rest a count for it?
+ * A count is digits, or words using units up to ထောင် (ငါးဆယ်, နှစ်ရာ …).
+ * Otherwise (e.g. သိန်းငါးသောင်း, သိန်းခွဲ) the bare unit means one of it.
+ */
+function isUnitFirstCount(rest: readonly Token[]): boolean {
+  return rest.length > 0 && rest.every((t) => t.kind === "count" || (t.kind === "unit" && t.power <= 3));
+}
+
+/** count × 10^power, where count is one number token or a spelled-out expression. */
+function countTimesUnit(count: readonly Token[], power: number): bigint {
+  const [t] = count;
+  if (count.length === 1 && t!.kind === "count") return scaleCount(t!, power);
+  return expr(count) * 10n ** BigInt(power);
 }
 
 function expr(tokens: readonly Token[]): bigint {
@@ -126,14 +135,13 @@ function expr(tokens: readonly Token[]): bigint {
   let value: bigint;
   if (left.length === 0) {
     value = unit; // ထောင့်ငါးရာ: a bare unit means one of it
-  } else if (left.length === 1 && left[0]!.kind === "count") {
-    value = scaleCount(left[0]!, power);
   } else {
-    // A spelled-out count, e.g. ငါးဆယ်သိန်း or တစ်ဆယ့်နှစ်ကုဋေ.
+    // A count before the unit: ၅သိန်း, or spelled out as in ငါးဆယ်သိန်း, တစ်ဆယ့်နှစ်ကုဋေ.
     const maxLeftUnit = Math.max(...left.map((t) => (t.kind === "unit" ? t.power : 0)));
-    const allowed = power === 7 || (power >= 5 && maxLeftUnit <= 3);
+    const plainCount = left.length === 1 && left[0]!.kind === "count";
+    const allowed = plainCount || power === 7 || (power >= 5 && maxLeftUnit <= 3);
     if (!allowed) throw new SyntaxError("parseBurmeseAmount: units out of order");
-    value = expr(left) * unit;
+    value = countTimesUnit(left, power);
   }
 
   if (half) {
