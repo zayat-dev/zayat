@@ -1,4 +1,4 @@
-//! Shared Burmese number vocabulary. Keep in sync with js/packages/core/src/number/vocab.ts.
+//! Shared Burmese number vocabulary. Keep in sync with js/packages/core/src/number/vocab.ts and go/number/vocab.go.
 
 /// Digit words 0–9. 7 is spelled ခုနစ်.
 pub(crate) const DIGIT_WORDS: [&str; 10] = [
