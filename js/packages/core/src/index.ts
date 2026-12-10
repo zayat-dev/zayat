@@ -1,1 +1,1 @@
-export { toMyanmarDigits, toArabicDigits } from "./digits.js";
+export * from "./number/index.js";
