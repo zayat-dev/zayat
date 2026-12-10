@@ -6,11 +6,12 @@ Myanmar public data & text tools. One shared spec, several language implementati
 
 - `js/packages/core`: `@zayatjs/core` (TypeScript in `src/`, built with tsup to ESM + CJS + .d.ts, tested with vitest)
 - `rust/`: the `zayat` crate
+- `go/`: Go module `github.com/zayat-dev/zayat/go`, one package per module (`go/number`)
 - `spec/`: language-independent test vectors (`{ "fn", "input", "expected" }`); see spec/README.md
 - `data/`: generated, versioned JSON. Never edit by hand.
 - `pipeline/`: scripts that produce `data/` from public sources
 
-Commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm lint`; Rust: `cd rust && cargo test`.
+Commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm lint`; Rust: `cd rust && cargo test`; Go: `cd go && go test ./...`.
 
 ## Rules
 
@@ -19,9 +20,9 @@ Commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm lint`; Rust: `cd rust
 - Burmese text uses Unicode (not Zawgyi), with marks in canonical order (dot below U+1037 before asat U+103A).
 - **Zero runtime dependencies** in published packages. Dev dependencies are fine.
 - **npm scope:** all JS packages are `@zayatjs/*` (npm blocks the unscoped name `zayat`). The Rust crate is `zayat`.
-- **Versions** of `@zayatjs/core` and the `zayat` crate move together.
+- **Versions** of `@zayatjs/core`, the `zayat` crate and the Go module move together. The Go module lives in a subdirectory, so its release tags must be prefixed: `go/v0.1.0`, not `v0.1.0`.
 - **Never publish** (npm publish / cargo publish) unless the maintainer explicitly asks.
-- Shared vocabulary lives in `js/packages/core/src/number/vocab.ts` and `rust/src/number/vocab.rs`. Keep them in sync.
+- Shared vocabulary lives in `js/packages/core/src/number/vocab.ts`, `rust/src/number/vocab.rs` and `go/number/vocab.go`. Keep them in sync.
 
 ## Git
 

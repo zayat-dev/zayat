@@ -31,7 +31,7 @@ Myanmar developer tooling today is scattered across many small libraries — one
 | Language | Package | Status |
 |---|---|---|
 | TypeScript / JavaScript | [`@zayatjs/core`](https://www.npmjs.com/package/@zayatjs/core) (more `@zayatjs/*` packages coming) | 🚧 v0.0.1 published |
-| Go | `github.com/zayat-dev/zayat/go` | Planned |
+| Go | [`github.com/zayat-dev/zayat/go`](https://pkg.go.dev/github.com/zayat-dev/zayat/go/number) | 🚧 `number` module done, not yet tagged |
 | Rust | [`zayat`](https://crates.io/crates/zayat) on crates.io | 🚧 v0.0.1 published |
 
 A REST API, CLI and MCP server (for AI assistants) are planned on top of the same data.
@@ -55,6 +55,19 @@ toArabicDigits("၁၂၃"); // "123"
 zayat = "0.0.1"
 ```
 
+```bash
+go get github.com/zayat-dev/zayat/go
+```
+
+```go
+import "github.com/zayat-dev/zayat/go/number"
+
+number.ToMyanmarDigits("2026")             // "၂၀၂၆"
+number.ToArabicDigits("၁၂၃")               // "123"
+number.ToBurmeseWords(52000)               // "ငါးသောင်းနှစ်ထောင်"
+n, err := number.ParseBurmeseAmount("၅သိန်း") // 500000, nil
+```
+
 ## Repository layout
 
 ```
@@ -72,9 +85,10 @@ rust/       Rust crate (zayat)
 pnpm install
 pnpm build && pnpm test      # TypeScript
 cd rust && cargo test        # Rust
+cd go && go test ./...       # Go
 ```
 
-Both test suites run the same vectors in `spec/`.
+All test suites run the same vectors in `spec/`.
 
 ## Status
 
