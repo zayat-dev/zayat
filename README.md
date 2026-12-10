@@ -30,11 +30,30 @@ Myanmar developer tooling today is scattered across many small libraries — one
 
 | Language | Package | Status |
 |---|---|---|
-| TypeScript / JavaScript | `zayat`, `@zayatjs/*` on npm | 🚧 In progress |
+| TypeScript / JavaScript | [`@zayatjs/core`](https://www.npmjs.com/package/@zayatjs/core) (more `@zayatjs/*` packages coming) | 🚧 v0.0.1 published |
 | Go | `github.com/zayat-dev/zayat/go` | Planned |
-| Rust | `zayat` on crates.io | Planned |
+| Rust | [`zayat`](https://crates.io/crates/zayat) on crates.io | 🚧 v0.0.1 published |
 
 A REST API, CLI and MCP server (for AI assistants) are planned on top of the same data.
+
+## Quick start
+
+```bash
+npm install @zayatjs/core
+```
+
+```js
+import { toMyanmarDigits, toArabicDigits } from "@zayatjs/core";
+
+toMyanmarDigits(2026); // "၂၀၂၆"
+toArabicDigits("၁၂၃"); // "123"
+```
+
+```toml
+# Cargo.toml
+[dependencies]
+zayat = "0.0.1"
+```
 
 ## Repository layout
 
