@@ -9,3 +9,6 @@ homepage = "https://github.com/zayat-dev/zayat"
 readme = "README.md"
 keywords = ["myanmar", "burmese", "zawgyi", "unicode", "i18n"]
 categories = ["text-processing", "internationalization"]
+
+[dev-dependencies]
+serde_json = "1"

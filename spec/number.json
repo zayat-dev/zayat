@@ -1,0 +1,15 @@
+[
+  { "fn": "toMyanmarDigits", "input": "2026", "expected": "၂၀၂၆" },
+  { "fn": "toMyanmarDigits", "input": "0123456789", "expected": "၀၁၂၃၄၅၆၇၈၉" },
+  { "fn": "toMyanmarDigits", "input": "Room 42, Floor 3", "expected": "Room ၄၂, Floor ၃" },
+  { "fn": "toMyanmarDigits", "input": "", "expected": "" },
+  { "fn": "toMyanmarDigits", "input": "၁၂၃", "expected": "၁၂၃" },
+  { "fn": "toMyanmarDigits", "input": "١٢٣", "expected": "١٢٣", "note": "only ASCII 0-9 are converted, not other scripts' digits" },
+
+  { "fn": "toArabicDigits", "input": "၁၂၃", "expected": "123" },
+  { "fn": "toArabicDigits", "input": "၀၁၂၃၄၅၆၇၈၉", "expected": "0123456789" },
+  { "fn": "toArabicDigits", "input": "အခန်း ၄၂", "expected": "အခန်း 42" },
+  { "fn": "toArabicDigits", "input": "", "expected": "" },
+  { "fn": "toArabicDigits", "input": "123", "expected": "123" },
+  { "fn": "toArabicDigits", "input": "၁၀ ဝ", "expected": "10 ဝ", "note": "letter ဝ (U+101D) is not the digit ၀ (U+1040) and is left unchanged" }
+]
