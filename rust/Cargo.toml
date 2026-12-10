@@ -1,0 +1,11 @@
+[package]
+name = "zayat"
+version = "0.0.1"
+edition = "2021"
+description = "Myanmar public data & text tools for developers — NRC, phone, geo, postal codes, numbers, calendar, Burmese text. (Early development)"
+license = "MIT"
+repository = "https://github.com/zayat-dev/zayat"
+homepage = "https://github.com/zayat-dev/zayat"
+readme = "README.md"
+keywords = ["myanmar", "burmese", "zawgyi", "unicode", "i18n"]
+categories = ["text-processing", "internationalization"]
