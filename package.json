@@ -8,6 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "gen": "node scripts/nrc-codegen.mjs",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
