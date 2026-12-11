@@ -30,9 +30,9 @@ Myanmar developer tooling today is scattered across many small libraries — one
 
 | Language | Package | Status |
 |---|---|---|
-| TypeScript / JavaScript | [`@zayatjs/core`](https://www.npmjs.com/package/@zayatjs/core) (more `@zayatjs/*` packages coming) | 🚧 v0.0.1 published |
-| Go | [`github.com/zayat-dev/zayat/go`](https://pkg.go.dev/github.com/zayat-dev/zayat/go/number) | 🚧 `number` module done, not yet tagged |
-| Rust | [`zayat`](https://crates.io/crates/zayat) on crates.io | 🚧 v0.0.1 published |
+| TypeScript / JavaScript | [`@zayatjs/core`](https://www.npmjs.com/package/@zayatjs/core) (more `@zayatjs/*` packages coming) | 🚧 v0.1.0 published (`number` module) |
+| Go | [`github.com/zayat-dev/zayat/go`](https://pkg.go.dev/github.com/zayat-dev/zayat/go/number) | 🚧 v0.1.0 tagged (`number` module) |
+| Rust | [`zayat`](https://crates.io/crates/zayat) on crates.io | 🚧 v0.1.0 published (`number` module) |
 
 A REST API, CLI and MCP server (for AI assistants) are planned on top of the same data.
 
@@ -52,11 +52,11 @@ toArabicDigits("၁၂၃"); // "123"
 ```toml
 # Cargo.toml
 [dependencies]
-zayat = "0.0.1"
+zayat = "0.1.0"
 ```
 
 ```bash
-go get github.com/zayat-dev/zayat/go
+go get github.com/zayat-dev/zayat/go@v0.1.0
 ```
 
 ```go
