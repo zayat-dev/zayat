@@ -24,7 +24,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "node ../../../scripts/nrc-codegen.mjs ts && tsup",
     "test": "vitest run",
     "lint": "tsc --noEmit"
   },

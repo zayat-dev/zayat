@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import * as zayat from "../src/index.js";
+import * as zayat from "../src/number/index.js";
 
 interface Vector {
   fn: string;
