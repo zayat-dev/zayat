@@ -6,11 +6,11 @@ Retrieved 2026-12-11. All sources are pinned to a commit and a SHA-256 (listed i
 
 ## Summary
 
-- **465 township codes** across states 1–14: **437 confirmed**, **28 disputed**.
+- **448 township codes** across states 1–14: **439 confirmed**, **9 disputed**, after the [review decisions of 2026-12-11](#review-decisions-2026-12-11). Before review, cross-checking alone gave 465 codes (437 confirmed, 28 disputed); review dropped 17 codes and confirmed 2.
 - "Confirmed" means at least **two independent lineages** list the same state number and Burmese code. A *lineage* is a group of lists that copy one another (see below). Copies never confirm their own original.
 - Five lists from three independent lineages were used. Eight more published packages were checked and turned out to be copies, so they add no evidence.
 - Every source has errors: 28 rows were rejected (the English code does not spell the Burmese code, or the row has no code at all), and several sources give one code to two or three different townships.
-- **The English codes are ambiguous**: because ဆ and စ are both written "Sa", and ရ and ယ both "Ya", 8 pairs of different Burmese codes share one English code within the same state (e.g. 13/MaYaNa = မယန or မရန). The API must handle this (see [Open questions](#open-questions-for-the-maintainer)).
+- **The English codes are ambiguous**: because ဆ and စ are both written "Sa", and ရ and ယ both "Ya", pairs of different Burmese codes share one English code within the same state. Review removed 6 of the 8 pairs; 2 remain (13/MaYaNa = မယန or မရန, and 13/MaSaTa = မဆတ or the disputed မစတ). The API must handle this (see [Open questions](#open-questions-for-the-maintainer)).
 - Citizenship-type letters agree only for **N/E/P** (နိုင်/ဧည့်/ပြု). Beyond those three the packages contradict each other.
 
 ## Method
@@ -67,31 +67,50 @@ Caveat: lineage boundaries are inferred, not documented. htetoozin and the MPU l
 
 ## Counts per state
 
-Codes in `townships.json`, and raw rows per source (sources include duplicates, placeholders and errors, so they do not add up to our totals).
+Codes in `townships.json` after review, and raw rows per source (sources include duplicates, placeholders and errors, so they do not add up to our totals).
 
 | State | Name | Confirmed | Disputed | Total | htetoozin | thuraaung | chuuhtetnaing | wai-lin | ezysign |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Kachin | 30 | 3 | 33 | 30 | 30 | 31 | 31 | 18 |
-| 2 | Kayah | 8 | 1 | 9 | 9 | 8 | 8 | 8 | 8 |
-| 3 | Kayin | 17 | 2 | 19 | 17 | 17 | 17 | 18 | 7 |
+| 1 | Kachin | 30 | 1 | 31 | 30 | 30 | 31 | 31 | 18 |
+| 2 | Kayah | 8 | 0 | 8 | 9 | 8 | 8 | 8 | 8 |
+| 3 | Kayin | 17 | 0 | 17 | 17 | 17 | 17 | 18 | 7 |
 | 4 | Chin | 13 | 0 | 13 | 13 | 13 | 13 | 13 | 9 |
 | 5 | Sagaing | 47 | 0 | 47 | 47 | 46 | 45 | 47 | 37 |
 | 6 | Tanintharyi | 20 | 0 | 20 | 20 | 18 | 17 | 20 | 10 |
-| 7 | Bago | 33 | 2 | 35 | 36 | 28 | 34 | 36 | 28 |
+| 7 | Bago | 34 | 0 | 34 | 36 | 28 | 34 | 36 | 28 |
 | 8 | Magway | 28 | 1 | 29 | 28 | 27 | 27 | 29 | 26 |
-| 9 | Mandalay + Nay Pyi Taw | 43 | 4 | 47 | 48 | 43 | 38 | 54 | 41 |
+| 9 | Mandalay + Nay Pyi Taw | 43 | 2 | 45 | 48 | 43 | 38 | 54 | 41 |
 | 10 | Mon | 13 | 0 | 13 | 13 | 12 | 13 | 13 | 10 |
 | 11 | Rakhine | 21 | 0 | 21 | 20 | 20 | 19 | 22 | 17 |
-| 12 | Yangon | 46 | 5 | 51 | 47 | 48 | 45 | 47 | 45 |
-| 13 | Shan | 85 | 7 | 92 | 64 | 85 | 89 | 98 | 50 |
-| 14 | Ayeyarwady | 33 | 3 | 36 | 34 | 34 | 32 | 35 | 26 |
-| | **Total** | **437** | **28** | **465** | 426 | 429 | 428 | 471 | 332 |
+| 12 | Yangon | 46 | 0 | 46 | 47 | 48 | 45 | 47 | 45 |
+| 13 | Shan | 85 | 5 | 90 | 64 | 85 | 89 | 98 | 50 |
+| 14 | Ayeyarwady | 34 | 0 | 34 | 34 | 34 | 32 | 35 | 26 |
+| | **Total** | **439** | **9** | **448** | 426 | 429 | 428 | 471 | 332 |
 
 Shan (13) is where the lists differ most: htetoozin has 64 rows, the MPU lineage 89–98. Many Shan codes rest on the MPU lineage plus thuraaung2493 or ezysign only.
 
-## Disputed codes (28)
+## Review decisions (2026-12-11)
 
-Each is found in only one lineage. "Competing code" is the code another source gives for the same township name, where one could be matched by exact name. thuraaung2493 has no township names, so its rows cannot be matched by name.
+The 28 disputed codes below were reviewed. The decisions live in [`pipeline/nrc/decisions.json`](../../pipeline/nrc/decisions.json), one entry per code with its reason. The pipeline applies them after cross-checking and fails if a decision names a code the sources no longer produce. Dropped codes are not in `townships`; they are listed under `dropped` in `townships.json` with their reason.
+
+| Outcome | Count | Codes |
+|---|---|---|
+| Dropped | 17 | 1/ဆဘတ, 1/ရဗယ, 2/မဆန, 3/ဖအန, 3/ဘကလ, 7/ပတစ, 9/ဆကန, 9/ရကန, 12/တတတ, 12/ဒဆက, 12/ရပက, 12/လယန, 12/လယရ, 13/ပတရ, 13/မစန, 14/ပသအ, 14/ယသရ |
+| Confirmed by review | 2 | 7/ပတဆ (Pyuntaza), 14/ရသယ (Shwethaungyan) |
+| Still disputed, to verify | 6 | 8/ယမန, 9/ကမန, 9/ပလန, 13/နတန, 13/မနတ, 13/အသယ |
+| Drop proposed, held | 3 | 1/ဆဘန, 13/မစတ, 13/မဖထ |
+
+The three held codes were proposed for dropping as duplicates of another code, but the sources name a different township for each, and that township has no other code. Dropping them would leave it out of the data:
+
+- **1/ဆဘန**: proposed as a duplicate of ဆပဘ (Sumprabum). htetoozin, chuuhtetnaing and wai-lin all name ဆဘန Sinbo (ဆင်ဘို), and ဆပဘ Sumprabum (ဆွမ်ပရာဘွမ်).
+- **13/မစတ**: proposed drop in favour of မဆတ "(Mong Hsu / Mong Sat)". The sources name မစတ Mong Hsan (မိုင်းစံ), မဆတ Muse (မူဆယ်) and မဆန Mong Hsat (မိုင်းဆတ်).
+- **13/မဖထ**: proposed as a typo of မဖတ. htetoozin names မဖထ Mong Hpayak (မိုင်းဖျန်); chuuhtetnaing and wai-lin name မဖတ Man Hpang (မန်ဖန့်).
+
+One applied drop has a corrected reason: 12/ရပက was proposed as a typo of ရပသ (Shwepyithar), but htetoozin names it Shwepaukkan (ရွှေပေါက်ကံ). It is dropped anyway, because no other lineage lists it.
+
+## Disputed codes before review (28)
+
+The research record that the decisions above are based on. Each is found in only one lineage. "Competing code" is the code another source gives for the same township name, where one could be matched by exact name. thuraaung2493 has no township names, so its rows cannot be matched by name.
 
 | State | Code | `en` | Listed by | Township (from source) | Competing code | Likely reading |
 |---|---|---|---|---|---|---|
@@ -225,16 +244,16 @@ Because ဆ/စ are both "Sa" and ရ/ယ both "Ya" in the majority spelling, th
 
 | State | English | Burmese codes |
 |---|---|---|
-| 2 | MaSaNa | မစန (confirmed), မဆန (disputed) |
-| 7 | PaTaSa | ပတစ, ပတဆ (both disputed, likely one township) |
-| 9 | SaKaNa | စကန (confirmed), ဆကန (disputed) |
-| 13 | MaSaNa | မစန (disputed), မဆန (confirmed) |
-| 13 | MaSaTa | မစတ (disputed), မဆတ (confirmed) |
-| 13 | MaYaNa | မယန, မရန (both confirmed) |
-| 13 | PaTaYa | ပတယ (confirmed), ပတရ (disputed) |
-| 14 | YaThaYa | ယသရ, ရသယ (both disputed, likely one township) |
+| 2 | MaSaNa | မစန (confirmed), မဆန (dropped by review) |
+| 7 | PaTaSa | ပတဆ (confirmed by review), ပတစ (dropped) |
+| 9 | SaKaNa | စကန (confirmed), ဆကန (dropped) |
+| 13 | MaSaNa | မဆန (confirmed), မစန (dropped) |
+| 13 | **MaSaTa** | မဆတ (confirmed), မစတ (disputed, held) |
+| 13 | **MaYaNa** | မယန, မရန (both confirmed) |
+| 13 | PaTaYa | ပတယ (confirmed), ပတရ (dropped) |
+| 14 | YaThaYa | ရသယ (confirmed by review), ယသရ (dropped) |
 
-13/MaYaNa is a real ambiguity between two confirmed codes: an English NRC `13/MAYANA(N)…` cannot be converted to Burmese without more information. Some collisions will go away once the disputed codes are resolved. Writing ဆ as **Hsa** and ရ as **Ra** would remove all of them, at the cost of departing from the most common spelling.
+13/MaYaNa is a real ambiguity between two confirmed codes: an English NRC `13/MAYANA(N)…` cannot be converted to Burmese without more information. After review, only the two rows in bold remain; 13/MaSaTa goes away too if မစတ is dropped. Writing ဆ as **Hsa** and ရ as **Ra** would remove all of them, at the cost of departing from the most common spelling.
 
 ## Citizenship types
 
@@ -340,7 +359,7 @@ In addition to the vectors, each implementation's tests should check that its ge
 
 For the native-speaker review, in rough order of impact:
 
-1. **Disputed codes.** Decide the 28 [disputed codes](#disputed-codes-28), especially the competing pairs: 7 ပတစ/ပတဆ, 9 ဆကန/စကန, 13 ပတရ/ပတယ, 14 ယသရ/ရသယ, 1 ဆဘန/ဆဘတ, 13 မနတ/မနန, 12 ရပက/ရပသ. Decisions can go into the pipeline as an explicit, reviewed override list with a reason for each.
+1. **Disputed codes.** 19 of 28 decided on 2026-12-11 ([decisions](#review-decisions-2026-12-11)). Still open: the 3 held codes (1/ဆဘန Sinbo, 13/မစတ Mong Hsan, 13/မဖထ Mong Hpayak: drop or keep?) and the 6 to verify (8/ယမန, 9/ကမန, 9/ပလန, 13/နတန, 13/မနတ, 13/အသယ).
 2. **Canonical English spelling.** Majority spelling (ဆ = Sa, ရ = Ya, as now) or collision-free spelling (ဆ = Hsa, ရ = Ra)? Also အ = Ah or A, ဥ = Ou or U, ဖ = Pha or Hpa. This decides what `formatNrc(…, "en")` prints.
 3. **Ambiguous English input** (13/MAYANA): reject as ambiguous (proposed), or prefer one code?
 4. **Codes shared by several townships** (table above): which are real (e.g. 7/ကကန for ကျောက်ကြီး and ကျောက်ကုန်း) and which are copying errors?
