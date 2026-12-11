@@ -158,7 +158,7 @@
       "status": "disputed",
       "notes": [
         "only in htetoozin lineage (htetoozin)",
-        "under review (2026-12-11): proposed drop as a duplicate of ဆပဘ (Sumprabum), but htetoozin, chuuhtetnaing and wai-lin all name it Sinbo (ဆင်ဘို), which has no other code; held until confirmed"
+        "kept as disputed by review (2026-12-11): Sinbo (ဆင်ဘို), a Kachin township distinct from Sumprabum (ဆပဘ); no other code covers it, but only one lineage lists it"
       ]
     },
     {
@@ -5109,10 +5109,10 @@
         "chuuhtetnaing",
         "wai-lin"
       ],
-      "status": "disputed",
+      "status": "confirmed",
       "notes": [
         "only in mpu lineage (chuuhtetnaing, wai-lin)",
-        "under review (2026-12-11): proposed drop in favour of မဆတ, but chuuhtetnaing and wai-lin name မစတ Mong Hsan (မိုင်းစံ), while every source names မဆတ Muse (မူဆယ်) and မဆန Mong Hsat (မိုင်းဆတ်); held until confirmed",
+        "confirmed by review (2026-12-11): Mong Hsan (မိုင်းစံ), not Muse (မဆတ) or Mong Hsat (မဆန); no other code covers it",
         "English MaSaTa is also used for မဆတ in state 13"
       ]
     },
@@ -5285,7 +5285,7 @@
       "status": "disputed",
       "notes": [
         "only in htetoozin lineage (htetoozin)",
-        "under review (2026-12-11): proposed as a typo of မဖတ, but htetoozin names မဖထ Mong Hpayak (မိုင်းဖျန်) and chuuhtetnaing/wai-lin name မဖတ Man Hpang (မန်ဖန့်); held until confirmed"
+        "kept as disputed by review (2026-12-11): Mong Hpayak (မိုင်းဖျန်), not Man Hpang (မဖတ); no other code covers it, but only one lineage lists it"
       ]
     },
     {

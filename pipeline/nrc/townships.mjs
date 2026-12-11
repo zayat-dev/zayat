@@ -230,6 +230,8 @@ async function main() {
     } else if (d.action === "keep") {
       t.status = "confirmed";
       (t.notes ??= []).push(`confirmed by review (${review.decided}): ${d.reason}`);
+    } else if (d.action === "hold") {
+      (t.notes ??= []).push(`kept as disputed by review (${review.decided}): ${d.reason}`);
     } else if (d.action === "verify") {
       (t.notes ??= []).push(`under review (${review.decided}): ${d.reason}`);
     } else {
