@@ -22,6 +22,7 @@ Commands: `pnpm install`, `pnpm build`, `pnpm test`, `pnpm lint`; Rust: `cd rust
 - **npm scope:** all JS packages are `@zayatjs/*` (npm blocks the unscoped name `zayat`). The Rust crate is `zayat`.
 - **Versions** of `@zayatjs/core`, the `zayat` crate and the Go module move together. The Go module lives in a subdirectory, so its release tags must be prefixed: `go/v0.1.0`, not `v0.1.0`.
 - **Never publish** (npm publish / cargo publish) unless the maintainer explicitly asks.
+- NRC township tables (`js/packages/core/src/nrc/data.ts`, `rust/src/nrc/data.rs`, `go/nrc/data.go`) are generated from `data/nrc/townships.json` by `pnpm gen` (`scripts/nrc-codegen.mjs`). Never edit them by hand.
 - Shared vocabulary lives in `js/packages/core/src/number/vocab.ts`, `rust/src/number/vocab.rs` and `go/number/vocab.go`. Keep them in sync.
 
 ## Git
