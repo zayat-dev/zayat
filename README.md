@@ -19,7 +19,7 @@ Myanmar developer tooling today is scattered across many small libraries — one
 | `number` | Myanmar ↔ Arabic digits, numbers to Burmese words, parsing amounts like "၅သိန်း" |
 | `currency` | Kyat formatting and amounts in words |
 | `phone` | Validate and normalize Myanmar mobile numbers, detect operator |
-| `nrc` | Parse, validate and normalize NRC numbers; data for NRC form inputs (EN/MM) |
+| `nrc` | Parse, validate and format NRC numbers; data for NRC form inputs (EN/MM). Implemented, unreleased |
 | `geo` | States/regions → districts → townships, EN/MM names, coordinates |
 | `postal` | Postal code lookup |
 | `text` | Zawgyi detection & conversion, normalization, Burmese sorting |
@@ -68,12 +68,30 @@ number.ToBurmeseWords(52000)               // "ငါးသောင်းနှ
 n, err := number.ParseBurmeseAmount("၅သိန်း") // 500000, nil
 ```
 
+### NRC (unreleased)
+
+```js
+import { parseNrc, validateNrc, formatNrc, getNrcTownships } from "@zayatjs/core";
+
+parseNrc("12/OuKaTa(N)123456");
+// { state: 12, township: "ဥကတ", citizenship: "နိုင်", number: "123456" }
+formatNrc(parseNrc("12/oukata (n) 123456"), "mm"); // "၁၂/ဥကတ(နိုင်)၁၂၃၄၅၆"
+validateNrc("13/MaNaTa(N)123456"); // { status: "valid_with_warning", reason: "DISPUTED_TOWNSHIP", ... }
+parseNrc("13/MaYaNa(N)123456"); // throws NrcError AMBIGUOUS_TOWNSHIP, candidates ["မယန", "မရန"]
+getNrcTownships(12); // [{ mm: "ကကက", en: "KaKaKa", status: "confirmed" }, ...]
+```
+
+Rust: `zayat::nrc::parse`, `validate`, `format`, … · Go: `nrc.Parse`, `nrc.Validate`, `nrc.Format`, … (package `github.com/zayat-dev/zayat/go/nrc`).
+
+Township codes come from [`data/nrc/townships.json`](data/nrc/townships.json) ([report](data/nrc/REPORT.md)); each language's table is generated from it with `pnpm gen`.
+
 ## Repository layout
 
 ```
 data/       versioned JSON produced by the pipeline
 spec/       shared test vectors (input → expected output)
 pipeline/   scripts that fetch and validate data from public sources
+scripts/    code generation (NRC tables for every language)
 js/         TypeScript packages (js/packages/core = @zayatjs/core)
 go/         Go module
 rust/       Rust crate (zayat)
