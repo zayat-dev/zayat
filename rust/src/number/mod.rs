@@ -1,6 +1,6 @@
 //! Myanmar digits, Burmese number words and amount parsing.
 
-mod digits;
+pub(crate) mod digits;
 mod parse;
 mod vocab;
 mod words;
